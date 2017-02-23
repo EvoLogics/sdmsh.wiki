@@ -1,0 +1,36 @@
+$ **git clone https://github.com/ramok/sdmsh.git
+{{{
+Cloning into 'sdmsh'...
+remote: Counting objects: 15, done.
+remote: Compressing objects: 100% (13/13), done.
+remote: Total 15 (delta 1), reused 15 (delta 1), pack-reused 0
+Unpacking objects: 100% (15/15), done.
+}}}
+$ ** cd sdmsh **\\
+$ ** make **
+{{{
+cc -W -Wall -I. -lreadline -lm -ggdb -DLOGGER_ENABLED   -c -o sdmsh.o sdmsh.c
+cc -W -Wall -I. -lreadline -lm -ggdb -DLOGGER_ENABLED   -c -o sdm.o sdm.c
+cc -W -Wall -I. -lreadline -lm -ggdb -DLOGGER_ENABLED   -c -o shell.o shell.c
+cc -W -Wall -I. -lreadline -lm -ggdb -DLOGGER_ENABLED   -c -o commands.o commands.c
+cc -W -Wall -I. -lreadline -lm -ggdb -DLOGGER_ENABLED   -c -o logger.o logger.c
+cc -W -Wall -I. -lreadline -lm -ggdb -DLOGGER_ENABLED -o sdmsh sdmsh.o sdm.o shell.o commands.o logger.o
+}}}
+$ **./sdmsh 192.168.0.127 4200 **
+{{{
+# help
+help      -	This help
+           	Usage: help [command]
+config    -	Config SDM command.
+           	Usage: config <threshold> <gain> <source level>
+stop      -	Stop SDM command.
+           	Usage: stop
+ref       -	Update reference signal.
+           	Usage: ref <file name>
+tx        -	Send signal.
+           	Usage: tx <file name>
+rx        -	Receive signal. Sample number can be 0
+           	Usage: rx <sample number> <file name>
+# 
+}}}
+
