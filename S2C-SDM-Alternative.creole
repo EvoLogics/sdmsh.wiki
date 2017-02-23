@@ -1,0 +1,40 @@
+You can find alternative cli interface in [[EviNS: Framework for Development of Underwater Acoustic Sensor Networks and Positioning Systems | https://github.com/okebkal/evins/]]
+
+== Getting started with Evins SDM Cli
+=== Get sources and compile
+$ **git clone https://github.com/okebkal/evins/ ** \\
+$ **cd evins** \\
+$ **make**
+
+=== Configure
+For example, you have two EvoLogics S2C modems with IP 192.168.0.140 and 192.168.0.150.
+Create file /usr/local/etc/fsm.conf
+{{{
+{module, sdm1, [{role,sdm,iface,{socket,"192.168.0.140",4200,client}},
+               {role,sdmcli,iface,{socket,"127.0.0.1",7001,server}},
+               {mfa,mod_sdm,run,[]}]}.
+{module, sdm2, [{role,sdm,iface,{socket,"192.168.0.150",4200,client}},
+               {role,sdmcli,iface,{socket,"127.0.0.1",7002,server}},
+               {mfa,mod_sdm,run,[]}]}.
+}}}
+
+=== Run Evins SDM cli service
+$ **_rel/evins/bin/evins console**
+
+=== Setup modems to PHY mode
+$ **nc 192.168.0.140** \\
+**ATP
+{{{
+INITIATION PHY
+}}}
+Same for 192.168.0.140
+
+=== Connect to Evins SDM cli service and using it
+$ **rlwrap nc 192.168.0.140
+{{{
+   config,340,0,3
+   ref,/opt/signals/refdown
+   rx,0,/opt/signals/f1
+   rx,300000,/opt/signals/f1
+   tx,/opt/signals/refdown
+}}}
