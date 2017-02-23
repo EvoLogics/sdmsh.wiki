@@ -1,0 +1,38 @@
+== Interface description
+
+default socket: IP:4200
+
+
+SDM Frame Format
+{{{
+<0x80,0x00,0x7f,0xff,0x00,0x00,0x00,0x00>,<cmd:8>,<param:24>,<len:32>,<data:len*16>
+}}}
+
+all numbers are little-endian.
+
+==== to phy:
+| cmd | cmd code | param | len | description |
+| STOP | 0 | 0 | 0 | - ongoing TX: stop transmitting until FPGBUSY EDGE\\ - ongoing RX: stop receiving until FPGABUSY EDGE\\ - otherwise: send SDM_CMD_STOP command |
+| TX | 1 | 0 | > 0 | - ongoing TX: return BUSY,TX and stop ongoing data transmission until FPGABUSY EDGE \\ - ongoing RX: return BUSY,RX and stop ongoing data reception until FPGABUSY EDGE \\ - otherwise: transmission of len 16-bit samples, transmission begins immediately (TX_ON and SDM_CMD_TX) \\ - len must be divisible by 1024, otherwise undefined behaviour |
+| RX | 2 | len: >= 0 | 0 |  - ongoing TX: return BUSY,TX and stop ongoing data transmission until FPGABUSY EDGE\\ - ongoing RX: redefine param and continue to do RX \\  - otherwise: send SDM_CMD_RX command \\  - param len: length of 16-bit samples want to be received \\  - if len equal 0 then 16-bit samples will be received till comman SDM_CMD_STOP
+| REF | 3 | 0 | `>` 0 |  - ongoing TX or RX: return BUSY and stop ongoing process until FPGABUSY EDGE \\ - otherwise: send SDM_CMD_REF
+| CONFIG | 4 |  - thr:16 \\ - gain:1 \\ - srclevel:7 | 0 | Example: by thr:350, gain: 1, source level: 2, param value is 0x5e,0x01,0x82
+
+==== from phy:
+| cmd  | cmd code | param | len | description |
+| STOP | 0 | 0 | 0 | report about STOP higher level |
+| RX   | 2 | 0 | >= 0 | start data reception, prepare RX frame header, len contains predefined by higher layer parametera |
+
+NOTE: by switching to PHY STOP is generated.
+==== sdm sublayer reports:
+| cmd    | cmd code | param  | len  | description |
+| REPORT | 255      | 0      | 0    | stop rejected (not in SDM mode) |
+|        |          | 1      | len  | transmission stopped after len samples (FPGABUSY EDGE) |
+|        |          | 2      | len  | reception stopped after len samples (FPGABUSY EDGE) |
+|        |          | 3      | 0    | reference update failed |
+|        |          | 3      | len  | reference update finished |
+|        |          | 4      | 0    | config failed |
+|        |          | 4      | 1    | config accepted |
+|        |          | 254    | len  | garbage dropped |
+|        |          | 255    | code | unknown command code |
+| BUSY   | 254      | 1 or 2 | 0    | in case of race conditions |
