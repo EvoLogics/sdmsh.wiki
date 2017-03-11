@@ -7,6 +7,10 @@ remote: Total 15 (delta 1), reused 15 (delta 1), pack-reused 0
 Unpacking objects: 100% (15/15), done.
 }}}
 $ ** cd sdmsh **\\
+
+You need install readline developer package. In debian/ubuntu \\
+$ ** sudo apt-get install libreadline-dev **\\
+
 $ ** make **
 {{{
 cc -W -Wall -I. -lreadline -lm -ggdb -DLOGGER_ENABLED   -c -o sdmsh.o sdmsh.c
