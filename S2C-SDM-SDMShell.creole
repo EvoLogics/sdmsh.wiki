@@ -20,6 +20,22 @@ cc -W -Wall -I. -lreadline -lm -ggdb -DLOGGER_ENABLED   -c -o commands.o command
 cc -W -Wall -I. -lreadline -lm -ggdb -DLOGGER_ENABLED   -c -o logger.o logger.c
 cc -W -Wall -I. -lreadline -lm -ggdb -DLOGGER_ENABLED -o sdmsh sdmsh.o sdm.o shell.o commands.o logger.o
 }}}
+
+Do not forget put S2C modem to PHY state:
+
+$ **nc 192.168.0.127 9200**
+{{{
+ATP
+}}}
+or
+{{{
++++ATP
+}}}
+You will get
+{{{
+INITIATION PHY
+}}}
+
 $ **./sdmsh 192.168.0.127 4200 **
 {{{
 # help
