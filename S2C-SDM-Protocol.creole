@@ -5,23 +5,34 @@ default socket: IP:4200
 
 SDM Frame Format
 {{{
-<0x80,0x00,0x7f,0xff,0x00,0x00,0x00,0x00>,<cmd:8>,<param:24>,<len:32>,<data:len*16>
+<0x80,0x00,0x7f,0xff,0x00,0x00,0x00,0x00>
+      ,<cmd:8>,<param:24>,<len:32>,<data:len*16>
 }}}
 
 all numbers are little-endian.
 
 ==== to phy:
-| cmd | cmd code | param | len | description |
+| cmd | code |     param | len | description |
 | STOP | 0 | 0 | 0 | - ongoing TX: stop transmitting until FPGBUSY EDGE\\ - ongoing RX: stop receiving until FPGABUSY EDGE\\ - otherwise: send SDM_CMD_STOP command |
 | TX | 1 | 0 | > 0 | - ongoing TX: return BUSY,TX and stop ongoing data transmission until FPGABUSY EDGE \\ - ongoing RX: return BUSY,RX and stop ongoing data reception until FPGABUSY EDGE \\ - otherwise: transmission of len 16-bit samples, transmission begins immediately (TX_ON and SDM_CMD_TX) \\ - len must be divisible by 1024, otherwise undefined behaviour |
-| RX | 2 | len: >= 0 | 0 |  - ongoing TX: return BUSY,TX and stop ongoing data transmission until FPGABUSY EDGE\\ - ongoing RX: redefine param and continue to do RX \\  - otherwise: send SDM_CMD_RX command \\  - param len: length of 16-bit samples want to be received \\  - if len equal 0 then 16-bit samples will be received till comman SDM_CMD_STOP
-| REF | 3 | 0 | `>` 0 |  - ongoing TX or RX: return BUSY and stop ongoing process until FPGABUSY EDGE \\ - otherwise: send SDM_CMD_REF
-| CONFIG | 4 |  - thr:16 \\ - gain:1 \\ - srclevel:7 | 0 | Example: by thr:350, gain: 1, source level: 2, param value is 0x5e,0x01,0x82
+| RX | 2 | len: >= 0 | 0 |  - ongoing TX: return BUSY,TX and stop ongoing data transmission until FPGABUSY EDGE\\ - ongoing RX: redefine param and continue to do RX \\  - otherwise: send SDM_CMD_RX command \\  - param len: length of 16-bit samples want to be received \\  - if len equal 0 then 16-bit samples will be received till comman SDM_CMD_STOP |
+| REF | 3 | 0 | `>` 0 |  - ongoing TX or RX: return BUSY and stop ongoing process until FPGABUSY EDGE \\ - otherwise: send SDM_CMD_REF |
+| CONFIG | 4 |  - thr:16 \\ - gain:1 \\ - srclevel:7 | 0/1 | If len == 1, data contains preamplifier gain: preamp_gain:4,reserved:12 \\ Preamplifier gain is described in the table below \\ Example: by thr:350, gain: 1, source level: 2, param value is 0x5e,0x01,0x82 |
+| USBL_CONFIG | 5 | - gain:4 \\ - sample_rate:3 \\ - reserved:17 | 4 | - write_delay:32 in samples, 65535 max \\ - data_length:32 in samples, 1024,2048…51200 |
+| USBL_RX | 6 | - data_len:16 \\ - channel:3 \\ - reserved:5 | 0 | |
 
 ==== from phy:
-| cmd  | cmd code | param | len | description |
+| cmd  | code | param | len | description |
 | STOP | 0 | 0 | 0 | report about STOP higher level |
-| RX   | 2 | 0 | >= 0 | start data reception, prepare RX frame header, len contains predefined by higher layer parametera |
+| RX   | 2 | 0 | >= 0 | start data reception, prepare RX frame header, len contains predefined by higher layer parameter |
+| USBL_RX | 6 | 0 | >= 0 | start USBL data reception, prepare RX frame header, len contains predefined by higher layer parameter |
+
+==== preamplifier gain: TODO
+| value | description |
+|     0 | auto |
+|     1 | maximal |
+|    ...| ...     |
+|    13 | minimal |
 
 NOTE: by switching to PHY STOP is generated.
 ==== sdm sublayer reports:
@@ -33,6 +44,9 @@ NOTE: by switching to PHY STOP is generated.
 |        |          | 3      | len  | reference update finished |
 |        |          | 4      | 0    | config failed |
 |        |          | 4      | 1    | config accepted |
+|        |          | 5      | 0    | usbl config failed |
+|        |          | 5      | 1    | usbl config accepted |
+|        |          | 6      | len  | usbl reception stopped after len samples (FPGABUSY EDGE) |
 |        |          | 254    | len  | garbage dropped |
 |        |          | 255    | code | unknown command code |
 | BUSY   | 254      | 1 or 2 | 0    | in case of race conditions |
