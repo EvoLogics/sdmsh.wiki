@@ -2,4 +2,3 @@ Welcome to the sdmsh wiki!
 
 * [[S2C SDM Protocol|S2C/SDM/Protocol]]
 * [[sdmsh usage|S2C/SDM/SDMShell]]
-* [[sdmsh alternative|S2C/SDM/Alternative]]
