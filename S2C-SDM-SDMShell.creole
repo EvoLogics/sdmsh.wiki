@@ -1,4 +1,4 @@
-$ **git clone https://github.com/ramok/sdmsh.git
+$ **git clone https://github.com/evologics/sdmsh.git
 {{{
 Cloning into 'sdmsh'...
 remote: Counting objects: 15, done.
@@ -38,19 +38,34 @@ INITIATION PHY
 
 $ **./sdmsh 192.168.0.127 4200 **
 {{{
-# help
+127> help
 help      -	This help
            	Usage: help [command]
 config    -	Config SDM command.
-           	Usage: config <threshold> <gain> <source level>
+           	Usage: config <threshold> <gain> <source level> [<preamp_gain>]
+usbl_config-	Config SDM USBL command.
+           	Usage: usbl_config <delay> <samples> <gain> <sample_rate>
 stop      -	Stop SDM command.
            	Usage: stop
 ref       -	Update reference signal.
            	Usage: ref <file name>
 tx        -	Send signal.
            	Usage: tx <file name>
-rx        -	Receive signal. Sample number can be 0
-           	Usage: rx <sample number> <file name>
-# 
+rx        -	Receive signal [0 is inf].
+           	Usage: rx <number of samples> [<drv>:]<params>  [[<drv>:]<params>]
+usbl_rx   -	Receive signal from USBL channel.
+           	Usage: usbl_rx <channel> <number of samples> [<drv>:]<params>
+127> 
 }}}
 
+** Supported drivers <drv> **
+
+* ascii:<filename>
+  This is default driver
+  File format: float (-1.0 .. 1.0) or short interger as text line, one value per line
+* raw:<filename>
+  Binary format: int16_t per value
+* tcp:<connect|listen>:<ip>:<port>
+  Opens TCP socket to send or receive data, int16_t per value
+
+**rx** command supports up to 2 sinks.
