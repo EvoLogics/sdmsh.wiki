@@ -4,7 +4,7 @@ JANUS is a simple, robust signaling method for underwater communications. It has
 
 There are 2 JANUS implementations, available on http://www.januswiki.com/tiki-index.php, in C and Matlab. It is required to register on the site to obtain the source code.
 
-The **sdmsh** can be used with janus-c implementation from www.januswiki.com with additional patch set. At the moment it is not decided, where to host the official janus-c implementation. Contact **sdmsh** to obtain the patch  set.
+The **sdmsh** can be used with janus-c implementation from www.januswiki.com with additional patch set. At the moment it is not decided, where to host the official janus-c implementation. Contact **sdmsh** to obtain the patchset.
 
 ** Using sdmsh with JANUS **
 
@@ -44,7 +44,9 @@ rx cmd REPORT:  CONFIG done
 
 $ ** janus-c/> ./janus-rx --config-file rxcfg.ini
 
-Here the **janus-rx** is waiting for TCP client to start signal recepetion.
+Here the **janus-rx** is waiting for TCP client to start signal reception.
+
+Use **--rx-once** option, if you need to stop running the **janus-rx** after a successful demodulation.
 
 $ ** sdmsh/> echo "rx 0 tcp:connect:127.0.0.1:9998 raw:rx.raw" | ./sdmsh 211 -f - **
 {{{
@@ -60,4 +62,4 @@ Here the **janus-tx** is waiting for TCP client to start signal transmission.
 
 $ ** sdmsh/> echo "tx 102400 tcp:connect:127.0.0.1:9999" | ./sdmsh 163 -f - **
 
-After running the command JANUS signal tranmission start using the **sdmsh**
+After running the command JANUS signal transmission start using the **sdmsh**
