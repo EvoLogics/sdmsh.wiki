@@ -4,7 +4,7 @@ JANUS is a simple, robust signaling method for underwater communications. It has
 
 There are 2 JANUS implementations, available on http://www.januswiki.com/tiki-index.php, in C and Matlab. It is required to register on the site to obtain the source code.
 
-The **sdmsh** can be used with janus-c implementation from www.januswiki.com with additional patch set. At the moment it is not decided, where to host the official janus-c implementation. Contact **sdmsh** to obtain the patchset.
+The **sdmsh** can be used with janus-c implementation from www.januswiki.com with additional patch set. At the moment it is not decided, where to host the official janus-c implementation. Contact **sdmsh** maintainers to obtain the patchset.
 
 ** Using sdmsh with JANUS **
 
