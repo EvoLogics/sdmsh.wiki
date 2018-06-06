@@ -27,12 +27,22 @@ all numbers are little-endian.
 | RX   | 2 | 0 | >= 0 | start data reception, prepare RX frame header, len contains predefined by higher layer parameter |
 | USBL_RX | 6 | 0 | >= 0 | start USBL data reception, prepare RX frame header, len contains predefined by higher layer parameter |
 
-==== preamplifier gain: TODO
+==== preamplifier gain
 | value | description |
 |     0 | auto |
-|     1 | maximal |
-|    ...| ...     |
-|    13 | minimal |
+|     1 |   0 dB |
+|     2 |  +6 dB |
+|     3 | +12 dB |
+|     4 | +18 dB |
+|     5 | +24 dB |
+|     6 | +30 dB |
+|     7 | +36 dB |
+|     8 | +42 dB |
+|     9 | +48 dB |
+|    10 | +54 dB |
+|    11 | +60 dB |
+|    12 | +66 dB |
+|    13 | +72 dB |
 
 NOTE: by switching to PHY STOP is generated.
 ==== sdm sublayer reports:
