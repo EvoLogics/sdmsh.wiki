@@ -44,6 +44,16 @@ all numbers are little-endian.
 |    12 | +66 dB |
 |    13 | +72 dB |
 
+usbl sample rate
+| value | description      |
+|     0 | 250 kHz, default |
+|     1 | 1000 kHz    |
+|     2 | 500 kHz     |
+|     3 | 250 kHz     |
+|     4 | 125 kHz     |
+|     5 | 62.5 kHz    |
+|     6 | 31.25 kHz   |
+
 NOTE: by switching to PHY STOP is generated.
 ==== sdm sublayer reports:
 | cmd    | cmd code | param  | len  | description |
