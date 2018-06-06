@@ -18,7 +18,7 @@ all numbers are little-endian.
 | RX | 2 | len: >= 0 | 0 |  - ongoing TX: return BUSY,TX and stop ongoing data transmission until FPGABUSY EDGE\\ - ongoing RX: redefine param and continue to do RX \\  - otherwise: send SDM_CMD_RX command \\  - param len: length of 16-bit samples want to be received \\  - if len equal 0 then 16-bit samples will be received till comman SDM_CMD_STOP |
 | REF | 3 | 0 | `>` 0 |  - ongoing TX or RX: return BUSY and stop ongoing process until FPGABUSY EDGE \\ - otherwise: send SDM_CMD_REF |
 | CONFIG | 4 |  - thr:16 \\ - gain:1 \\ - srclevel:7 | 0/1 | If len == 1, data contains preamplifier gain: preamp_gain:4,reserved:12 \\ Preamplifier gain is described in the table below \\ Example: by thr:350, gain: 1, source level: 2, param value is 0x5e,0x01,0x82 |
-| USBL_CONFIG | 5 | - gain:4 \\ - sample_rate:3 \\ - reserved:17 | 4 | - write_delay:32 in samples, 65535 max \\ - data_length:32 in samples, 1024,2048…51200 |
+| USBL_CONFIG | 5 | - preamp_gain:4 \\ - sample_rate:3 \\ - reserved:17 | 4 | - write_delay:32 in samples, 65535 max \\ - data_length:32 in samples, 1024,2048…51200 |
 | USBL_RX | 6 | - data_len:16 \\ - channel:3 \\ - reserved:5 | 0 | |
 
 ==== from phy:
