@@ -59,6 +59,10 @@ all numbers are little-endian.
 |  01   | 75%         |
 |  10   | 50%         |
 |  11   | min         |
+==== gain
+| value | description |
+|    0  | normal      |
+|    1  | low, -20 dB |
 
 NOTE: by switching to PHY STOP is generated.
 ==== sdm sublayer reports:
