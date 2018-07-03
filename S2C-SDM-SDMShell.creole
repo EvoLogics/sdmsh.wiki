@@ -55,6 +55,8 @@ rx        -	Receive signal [0 is inf].
            	Usage: rx <number of samples> [<drv>:]<params>  [[<drv>:]<params>]
 usbl_rx   -	Receive signal from USBL channel.
            	Usage: usbl_rx <channel> <number of samples> [<drv>:]<params>
+systime   -     Request systime
+                Usage: systime
 127> 
 }}}
 
