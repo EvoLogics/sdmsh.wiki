@@ -79,7 +79,7 @@ NOTE: by switching to PHY STOP is generated.
 |        |          | 5      | 0    | usbl config failed |
 |        |          | 5      | 1    | usbl config accepted |
 |        |          | 6      | len  | usbl reception stopped after len samples (FPGABUSY EDGE) |
-|        |          | 6      | 0    |system time request failed |
+|        |          | 7      | 0    |system time request failed |
 |        |          | 254    | len  | garbage dropped |
 |        |          | 255    | code | unknown command code |
 | BUSY   | 254      | 1 or 2 | 0    | in case of race conditions |
