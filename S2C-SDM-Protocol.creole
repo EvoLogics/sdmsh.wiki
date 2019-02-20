@@ -22,12 +22,19 @@ all numbers are little-endian.
 | USBL_RX | 6 | - data_len:16 \\ - channel:3 \\ - reserved:5 | 0 | |
 | SYSTIME | 7 | 0 | 0 | requests current dsp clock value, last tx time, last rx time  |
 
+USBL_CONFIG, USBL_RX, SYSTIME since dsp version 0x40da
+
 ==== from phy:
 | cmd  | code | param | len | description |
 | STOP | 0 | 0 | 0 | report about STOP higher level |
 | RX   | 2 | 0 | >= 0 | start data reception, prepare RX frame header, len contains predefined by higher layer parameter |
 | USBL_RX | 6 | 0 | >= 0 | start USBL data reception, prepare RX frame header, len contains predefined by higher layer parameter |
-| SYSTIME | 7 | 0 | 6 | current_time:32/unsigned-little-endian, tx_time:32/unsigned-little-endian, rx_time:32/unsigned-little-endian |
+| SYSTIME | 7 | 0 | 6 | current_time:32/unsigned-little-endian,\\ tx_time:32/unsigned-little-endian,\\ rx_time:32/unsigned-little-endian |
+| SYSTIME | 7 | 0 | 8 | current_time:32/unsigned-little-endian,\\ tx_time:32/unsigned-little-endian,\\ rx_time:32/unsigned-little-endian,\\ sync_in_time:32/unsigned-little-endian |
+
+sync_in_time since dsp version 0x40dc
+
+time in microseconds
 
 ==== preamplifier gain
 | value | description |
