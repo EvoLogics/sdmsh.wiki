@@ -31,7 +31,7 @@ USBL_CONFIG, USBL_RX, SYSTIME since dsp version 0x40da
 | USBL_RX | 6 | 0 | >= 0 | start USBL data reception, prepare RX frame header, len contains predefined by higher layer parameter |
 | SYSTIME | 7 | 0 | 6 | current_time:32/unsigned-little-endian,\\ tx_time:32/unsigned-little-endian,\\ rx_time:32/unsigned-little-endian |
 | SYSTIME | 7 | 0 | 8 | current_time:32/unsigned-little-endian,\\ tx_time:32/unsigned-little-endian,\\ rx_time:32/unsigned-little-endian,\\ sync_in_time:32/unsigned-little-endian |
-| SYNCIN | 0 | 0 | 0 | sync in event (clock can be requested with SYSTIME) |
+| SYNCIN | 8 | 0 | 0 | sync in event (clock can be requested with SYSTIME) |
 
 SYNCIN and sync_in_time from dsp version 0x40dc
 
