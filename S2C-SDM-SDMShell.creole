@@ -11,6 +11,9 @@ $ ** cd sdmsh **\\
 You need install readline developer package. In debian/ubuntu \\
 $ ** sudo apt-get install libreadline-dev **\\
 
+**NOTE**: if you use old linux distribution (like Ubuntu 16.04) with readline6\\
+you need edit Makefile and uncomment line `COMPAT_READLINE6 = 1`
+
 $ ** make **
 {{{
 make -C lib/libsdm
