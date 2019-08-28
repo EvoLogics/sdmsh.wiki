@@ -3,3 +3,4 @@ Welcome to the sdmsh wiki!
 * [[S2C SDM Protocol|S2C/SDM/Protocol]]
 * [[sdmsh usage|S2C/SDM/SDMShell]]
 * [[JANUS with sdmsh|S2C/SDM/JANUS]]
+* [[Using S2C WiSE sandbox|S2C/Sandbox]]
