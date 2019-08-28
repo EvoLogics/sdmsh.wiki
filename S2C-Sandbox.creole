@@ -11,34 +11,5 @@ $ ** sudo tar -C / -xvf angstrom-uclibc-i686-armv5te-v2012.05-toolchain.tar.bz2 
 $ ** sudo tar -C / -xvf angstrom-uclibc-i686-armv5te-v2012.05-repository.tar.bz2 **\\
 $ ** sudo chown -R $USER /usr/local/oecore-i686 **\\
 
-** Install developer packages for sdmsh building **
-
-Install readline package for developing to toolchain
-
-$ ** opkg-target install libreadline-dev **
-
-** Crosscompile building sdmsh **
-
-Clone sdmsh, setup toolchain enviroment and build
-
-$ ** git clone https://github.com/evologics/sdmsh.git **\\
-$ ** cd sdmsh **\\
-$ ** . /usr/local/oecore-i686/environment-setup-armv5te-angstrom-linux-uclibceabi **\\
-$ ** make **
-
-** Deploying sdmsh to sandbox **
-
-Install libncurses to sandbox
-
-$ ** scp /usr/local/oecore-i686/repository/armv5te/libncurses5_5.9-r9.1_armv5te.ipk root@MODEM_IP:/tmp **\\
-$ ** ssh root@MODEM_IP **\\
-root@evo-sandbox:~# ** opkg install /tmp/libncurses5_5.9-r9.1_armv5te.ipk **\\
-
-Upload sdmsh to sandbox
-
-$ ** ssh root@MODEM_IP **\\
-root@evo-sandbox:~# ** mkdir /usr/local/bin **\\
-
-$ ** scp sdmsh root@MODEM_IP:/usr/local/bin/ **\\
-
-
+[[Building sdmsh for sendbox|S2C/Sandbox/sdmsh]]\\
+[[Building JANUS-C for sendbox|S2C/Sandbox/janus]]\\
