@@ -9,23 +9,23 @@ The **sdmsh** can be used with janus-c implementation from www.januswiki.com wit
 ** Using sdmsh with JANUS **
 
 In order follow the reference instructions below you need to unpack janus-c (version 3.0.5) implementation, apply a patchset from EvoLogics and compile the janus-c.\\
-$ **ls -l**
 {{{
+$ ls -l
 -rw-rw-r-- 1 komar komar   5284 Aug 30 10:04 janus-c-3.0.5.evologics-patchset.mbox.bz2
 -rw-rw-r-- 1 komar komar 278406 Aug 30 10:04 janus-c-3.0.5.zip
+$ unzip janus-c-3.0.5.zip
+$ cd janus-c-3.0.5
+$ git init .
+$ git add .
+$ git commit -m 'init janus-c-3.0.5'
+$ bzcat ../janus-c-3.0.5.evologics-patchset.mbox.bz2 | git am
 }}}
-$ **unzip janus-c-3.0.5.zip **\\
-$ **cd janus-c-3.0.5 **\\
-$ **git init .**\\
-$ **git add .**\\
-$ **git commit -m 'init janus-c-3.0.5' **\\
-$ **bzcat ../janus-c-3.0.5.evologics-patchset.mbox.bz2 | git am**\\
 
 How to [[build sdmsh|S2C/Sandbox/sdmsh]] and [[build janus-c|S2C/Sandbox/janus]] for S2C WiSE sandbox.
 
 ** Create configuration in janus-c for signal transmission **
 {{{
-cat > txcfg.ini << EOF
+$ cat > txcfg.ini << EOF
 --pset-file etc/parameter_sets.csv
 --pset-id 1
 --stream-driver tcp
@@ -49,30 +49,34 @@ EOF
 
 }}}
 
-$ ** sdmsh/> echo "config 30 0 3 0" | ./sdmsh 211 -f - **
 {{{
+$ sdmsh/> echo "config 30 0 3 0" | ./sdmsh 211 -f -
 tx cmd CONFIG: 1 samples 
 rx cmd REPORT:  CONFIG done
 }}}
 
-$ ** janus-c/> ./janus-rx --config-file rxcfg.ini
+{{{
+$ janus-c/> ./janus-rx --config-file rxcfg.ini
+}}}
 
 Here the **janus-rx** is waiting for TCP client to start signal reception.
 
 Use **--rx-once** option, if you need to stop running the **janus-rx** after a successful demodulation.
 
-$ ** sdmsh/> echo "rx 0 tcp:connect:127.0.0.1:9998 raw:rx.raw" | ./sdmsh 211 -f - **
 {{{
+$ sdmsh/> echo "rx 0 tcp:connect:127.0.0.1:9998 raw:rx.raw" | ./sdmsh 211 -f -
 tx cmd RX    : 0 samples 
 rx cmd RX    :           
 rcv 270328 samples
 }}}
 At this point the **sdmsh** is storing the data in rx.raw and pass them to the **janus-rx**, the **janus-rx** does the JANUS signal processing.
-
-$ ** janus-c/> ./janus-tx --config-file txcfg.ini **
+{{{
+$ janus-c/> ./janus-tx --config-file txcfg.ini
+}}}
 
 Here the **janus-tx** is waiting for TCP client to start signal transmission.
-
-$ ** sdmsh/> echo "tx 102400 tcp:connect:127.0.0.1:9999" | ./sdmsh 163 -f - **
+{{{
+$ sdmsh/> echo "tx 102400 tcp:connect:127.0.0.1:9999" | ./sdmsh 163 -f -
+}}}
 
 After running the command JANUS signal transmission start using the **sdmsh**
