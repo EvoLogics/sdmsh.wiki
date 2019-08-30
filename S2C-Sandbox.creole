@@ -5,11 +5,13 @@ String **root@evo-sandbox:~#** at line beginning mean running shell command in s
 
 Download toolchain and repository, unpack and change owner
 
-$ ** wget https://lab.evologics.de/share/soft/EvoLogics-sandbox/angstrom-uclibc-i686-armv5te-v2012.05-toolchain.tar.bz2 **\\
-$ ** wget https://lab.evologics.de/share/soft/EvoLogics-sandbox/angstrom-uclibc-i686-armv5te-v2012.05-repository.tar.bz2 **\\
-$ ** sudo tar -C / -xvf angstrom-uclibc-i686-armv5te-v2012.05-toolchain.tar.bz2 **\\
-$ ** sudo tar -C / -xvf angstrom-uclibc-i686-armv5te-v2012.05-repository.tar.bz2 **\\
-$ ** sudo chown -R $USER /usr/local/oecore-i686 **\\
+{{{
+$ wget https://lab.evologics.de/share/soft/EvoLogics-sandbox/angstrom-uclibc-i686-armv5te-v2012.05-toolchain.tar.bz2
+$ wget https://lab.evologics.de/share/soft/EvoLogics-sandbox/angstrom-uclibc-i686-armv5te-v2012.05-repository.tar.bz2
+$ sudo tar -C / -xvf angstrom-uclibc-i686-armv5te-v2012.05-toolchain.tar.bz2
+$ sudo tar -C / -xvf angstrom-uclibc-i686-armv5te-v2012.05-repository.tar.bz2
+$ sudo chown -R $USER /usr/local/oecore-i686
+}}}
 
 [[Building sdmsh for sandbox|S2C/Sandbox/sdmsh]]\\
 [[Building JANUS-C for sandbox|S2C/Sandbox/janus]]\\
