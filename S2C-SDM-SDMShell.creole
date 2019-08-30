@@ -1,23 +1,25 @@
-$ **git clone https://github.com/evologics/sdmsh.git
 {{{
+$ git clone https://github.com/evologics/sdmsh.git
 Cloning into 'sdmsh'...
 remote: Counting objects: 15, done.
 remote: Compressing objects: 100% (13/13), done.
 remote: Total 15 (delta 1), reused 15 (delta 1), pack-reused 0
 Unpacking objects: 100% (15/15), done.
+$ cd sdmsh
 }}}
-$ ** cd sdmsh **\\
 
 How to [[build sdmsh for S2C WiSE sandbox|S2C/Sandbox/sdmsh]].
 
-You need install readline developer package. In debian/ubuntu \\
-$ ** sudo apt-get install libreadline-dev **\\
+You need install readline developer package. In debian/ubuntu
+{{{
+$ sudo apt-get install libreadline-dev
+}}}
 
 **NOTE**: if you use old linux distribution (like Ubuntu 16.04) with readline6\\
-you need edit Makefile and uncomment line `COMPAT_READLINE6 = 1`
+you need edit Makefile and uncomment line **COMPAT_READLINE6 = 1**
 
-$ ** make **
 {{{
+$ make
 make -C lib/libsdm
 make[1]: Entering directory '/home/komar/work/proj/am/sdmsh/lib/libsdm'
 cc -W -Wall -I. -I../libstream -lm -ggdb -DLOGGER_ENABLED -fPIC -fpack-struct   -c -o sdm.o sdm.c
