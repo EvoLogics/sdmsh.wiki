@@ -6,11 +6,22 @@ There are 2 JANUS implementations, available on http://www.januswiki.com/tiki-in
 
 The **sdmsh** can be used with janus-c implementation from www.januswiki.com with additional patch set. At the moment it is not decided, where to host the official janus-c implementation. Contact **sdmsh** maintainers to obtain the patchset.
 
-How to [[build sdmsh|S2C/Sandbox/sdmsh]] and [[build janus-c|S2C/Sandbox/janus]] for S2C WiSE sandbox.
-
 ** Using sdmsh with JANUS **
 
-In order follow the reference instructions below you need to unpack janus-c (version 3.0.1) implementation, apply a patchset from EvoLogics and compile the janus-c.
+In order follow the reference instructions below you need to unpack janus-c (version 3.0.5) implementation, apply a patchset from EvoLogics and compile the janus-c.\\
+$ **ls -l**
+{{{
+-rw-rw-r-- 1 komar komar   5284 Aug 30 10:04 janus-c-3.0.5.evologics-patchset.mbox.bz2
+-rw-rw-r-- 1 komar komar 278406 Aug 30 10:04 janus-c-3.0.5.zip
+}}}
+$ **unzip janus-c-3.0.5.zip **\\
+$ **cd janus-c-3.0.5 **\\
+$ **git init .**\\
+$ **git add .**\\
+$ **git commit -m 'init janus-c-3.0.5' **\\
+$ **bzcat ../janus-c-3.0.5.evologics-patchset.mbox.bz2 | git am**\\
+
+How to [[build sdmsh|S2C/Sandbox/sdmsh]] and [[build janus-c|S2C/Sandbox/janus]] for S2C WiSE sandbox.
 
 ** Create configuration in janus-c for signal transmission **
 {{{
