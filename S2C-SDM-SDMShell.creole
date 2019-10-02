@@ -61,37 +61,41 @@ INITIATION PHY
 $ **./sdmsh 192.168.0.127 4200 **
 {{{
 127> help
-config    -     Config SDM command.
-                Usage: config <threshold> <gain> <source level> [<preamp_gain>]
-usbl_config-    Config SDM USBL command.
-                Usage: usbl_config <delay> <samples> <gain> <sample_rate>
-stop      -     Stop SDM command.
-                Usage: stop
-ref       -     Update reference signal.
-                Usage: ref [<number of samples>] [<driver>:]<params>
-tx        -     Send signal.
-                Usage: tx [<number of samples>] [<driver>:]<parameter>
-rx        -     Receive signal [0 is inf].
-                Usage: rx <number of samples> [<driver>:]<params> [[<driver>:]<params>]
-usbl_rx   -     Receive signal from USBL channel.
-                Usage: usbl_rx <channel> <number of samples> [<driver>:]<params>
-systime   -     Request systime.
-                Usage: systime
-usleep    -     Delay in usec.
-                Usage: usleep <usec>
-help      -     This help
-                Usage: help [command]
-history   -     Display history. Optional [number-lines] by default is 10.
-                Usage: history [number-lines]
+config    -	Config SDM command.
+           	Usage: config <threshold> <gain> <source level> [<preamp_gain>]
+usbl_config-	Config SDM USBL command.
+           	Usage: usbl_config <delay> <samples> <gain> <sample_rate>
+stop      -	Stop SDM command.
+           	Usage: stop
+ref       -	Update reference signal.
+           	Usage: ref [<number of samples>] [<driver>:]<params>
+tx        -	Send signal.
+           	Usage: tx [<number of samples>] [<driver>:]<parameter>
+rx        -	Receive signal [0 is inf].
+           	Usage: rx <number of samples> [<driver>:]<params> [[<driver>:]<params>]
+usbl_rx   -	Receive signal from USBL channel.
+           	Usage: usbl_rx <channel> <number of samples> [<driver>:]<params>
+systime   -	Request systime.
+           	Usage: systime
+waitsyncin-	Wait SYNCIN message.
+           	Usage: waitsyncin
+usleep    -	Delay in usec.
+           	Usage: usleep <usec>
+source    -	Run commands from file.
+           	Usage: source <source-file>
+help      -	This help
+           	Usage: help [command]
+history   -	Display history. Optional [number-lines] by default is 10.
+           	Usage: history [number-lines]
 <driver> is:
-        ascii:<filename> or file extension ".dat" or ".txt".
-        This is default driver File format: float (-1.0 .. 1.0) or short interger as text line, one value per line
+	ascii:<filename> or file extension ".dat" or ".txt".
+	This is default driver File format: float (-1.0 .. 1.0) or short interger as text line, one value per line
 
-        raw:<filename> or file extension ".raw", ".bin" or ".dmp".
-        Binary format: int16_t per value
+	raw:<filename> or file extension ".raw", ".bin", ".dmp" or ".fifo".
+	Binary format: int16_t per value
 
-        tcp:<connect|listen>:<ip>:<port>.
-        Opens TCP socket to send or receive data, int16_t per value
+	tcp:<connect|listen>:<ip>:<port>.
+	Opens TCP socket to send or receive data, int16_t per value
 
 }}}
 
