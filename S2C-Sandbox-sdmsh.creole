@@ -15,7 +15,7 @@ Clone sdmsh, setup toolchain enviroment and build
 $ git clone https://github.com/evologics/sdmsh.git
 $ cd sdmsh
 $ . /usr/local/oecore-i686/environment-setup-armv5te-angstrom-linux-uclibceabi
-$ make
+$ make COMPAT_READLINE6=1
 }}}
 
 ** Deploying sdmsh to sandbox **
