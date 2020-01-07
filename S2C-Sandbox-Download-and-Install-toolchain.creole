@@ -1,4 +1,5 @@
 For info:
+
 Symbol **$** at line beginning mean running shell command on developer workstation.\\
 String **root@evo-sandbox:~#** at line beginning mean running shell command in sandbox.
 
