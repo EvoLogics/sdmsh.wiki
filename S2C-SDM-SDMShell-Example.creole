@@ -124,7 +124,13 @@ $IP2:rx[0]>
 In response to rx command, we see rx cmd REPORT report. It means that the SDM modem is configured and ready for signal reception with the reference we defined.
 
 == SDM modem : TX ==
-To trigger the reception detector, the transmitted signal must include the reference waveform in the very beginning. It will not be added automatically. Use command tx and the filename, including reference waveform ant he beginning following by custom signal.
+To trigger the reception detector, the transmitted signal must include the reference waveform in the very beginning. It will not be added automatically. 
+We can create such file using command cat. Let us create a signal including 1 chirp up as a reference and 1 the signal itself.
+{{{
+cat examples/1834_polychirp_re_up.dat examples/1834_polychirp_re_up.dat > examples/1834_polychirp_re_up_signal.dat
+}}}
+
+Use command tx and the filename, including reference waveform at the beginning following by custom signal. We will uses already created signal 1834_polychirp_re_up_signal.dat.
 {{{
 ./sdmsh $IP1
 $IP1> tx examples/1834_polychirp_re_up_signal.dat
