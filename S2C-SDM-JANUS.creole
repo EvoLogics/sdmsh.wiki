@@ -1,12 +1,6 @@
-** What is JANUS **
+Visit [[JANUS : Introduction|S2C/SDM/JANUS Introduction]] page to get general information about JANUS.
 
-JANUS is a simple, robust signaling method for underwater communications. It has been developed at the Centre for Maritime Research and Experimentation (CMRE)(external link) with the collaboration of academia, industry, and government with the intention that it should be freely distributed and available to all.
-
-There are 2 JANUS implementations, available on http://www.januswiki.com/tiki-index.php, in C and Matlab. It is required to register on the site to obtain the source code.
-
-The **sdmsh** can be used with janus-c implementation from www.januswiki.com with additional patch set. At the moment it is not decided, where to host the official janus-c implementation. Contact **sdmsh** maintainers to obtain the patchset.
-
-** Using sdmsh with JANUS **
+== Using sdmsh with JANUS ==
 
 In order follow the reference instructions below you need to unpack janus-c (version 3.0.5) implementation, apply a patchset from EvoLogics and compile the janus-c.\\
 {{{
@@ -23,7 +17,7 @@ $ bzcat ../janus-c-3.0.5.evologics-patchset.mbox.bz2 | git am
 
 How to [[build sdmsh|S2C/Sandbox/Cross-compile sdmsh]] and [[build janus-c|S2C/Sandbox/Cross-compile JANUS]] for S2C WiSE sandbox.
 
-** Create configuration in janus-c for signal transmission **
+== janus-c configuration for signal transmission ==
 {{{
 $ cat > txcfg.ini << EOF
 --pset-file etc/parameter_sets.csv
@@ -36,7 +30,7 @@ EOF
 
 }}}
 
-** Create configuration in janus-c for signal reception **
+== janus-c configuration for signal reception ==
 {{{
 cat > rxcfg.ini << EOF
 --pset-file etc/parameter_sets.csv
