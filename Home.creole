@@ -3,7 +3,7 @@ Welcome to the sdmsh wiki!
 * [[SDM : Protocol Description|S2C/SDM/Protocol]]
 
 * [[sdmsh : Compile and Run|S2C/SDM/SDMShell]]
-* [[sdmsh : Example|S2C/SDM/SDMShell]]
+* [[sdmsh : Example|S2C/SDM/SDMShell/Example]]
 
 * [[Sandbox : Download and Install cross-toolchain|S2C/Sandbox]]
 * [[Sandbox : Cross-compile and Run sdmsh|S2C/Sandbox]]
