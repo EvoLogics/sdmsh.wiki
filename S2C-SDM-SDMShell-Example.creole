@@ -74,7 +74,7 @@ config    -	Config SDM command.
 
 To get information about each of this parameters go to link [[SDM : Protocol Description|S2C/SDM/Protocol]].
 
-For our example, let us set threshold to 350, gain to 0 - normal gain, source level to 3 (min) and let preamplifier gain be auto mode, it means set to 0. Let us config:
+For our example, let us set signal threshold to 350, gain to 0 - normal gain, source level to 3 (min) and let preamplifier gain be auto mode, it means set to 0. Let us config:
 
 {{{
 ./sdmsh $IP 
@@ -83,8 +83,7 @@ tx cmd CONFIG: 1 samples
 rx cmd REPORT:  CONFIG done
 }}}
 
-== SDM modem : RX ==
-Let us configure 2 modems, modem 1 will transmit custom signal, modem 2 - detect and record received signal.
+Let us configure 2 modems, modem with $IP1 will transmit custom signal, modem with $IP2 - detect and record received signal.
 {{{
 ./sdmsh $IP1 
 $IP1>config 350 0 3 0
@@ -99,6 +98,36 @@ tx cmd CONFIG: 1 samples
 rx cmd REPORT:  CONFIG done
 }}}
 
+== SDM modem : RX ==
+
+Reception begins at the moment when the signal detector is triggered. To setup the detector, one must use the ref command - it defines a reference signal 1024 samples long.
+
+Let us set a ref signal which is saved in our case in examples dir:
+
+{{{
+./sdmsh $IP2 
+$IP2>ref examples/1834_polychirp_re_up.dat
+tx cmd REF   : 1024 samples 
+rx cmd REPORT:  REF done
+}}}
+
+And now we can switch the modem into the reference signal detection mode. 
+To do that, we use the rx command, where we have to set the number of received signal samples and the filename where the received signal should be saved. In our example we will set number of received signal samples to 2048 and the signal will be saved to rx.dat file in examples dir.
+{{{
+./sdmsh $IP2
+$IP2> rx 2048 examples/rx.dat
+tx cmd RX    : 0 samples 
+rx cmd RX    :           
+$IP2:rx[0]>
+}}}
+
+In response to rx command, we see rx cmd REPORT report. It means that the SDM modem is configured and ready for signal reception with the reference we defined.
 
 == SDM modem : TX ==
+To trigger the reception detector, the transmitted signal must include the reference waveform in the very beginning. It will not be added automatically. Use command tx and the filename, including reference waveform ant he beginning following by custom signal.
+{{{
+./sdmsh $IP1
+$IP1> tx examples/1834_polychirp_re_up_signal.dat
+}}}
 
+In detection mode, preamplifier gain is controlled by AGC - automatic gain control. From the moment of signal detection till the end of signal reception, gain is fixed at the value, set by AGC at the moment of signal detection.
