@@ -21,7 +21,7 @@ $ git commit -m 'init janus-c-3.0.5'
 $ bzcat ../janus-c-3.0.5.evologics-patchset.mbox.bz2 | git am
 }}}
 
-How to [[build sdmsh|S2C/Sandbox/sdmsh]] and [[build janus-c|S2C/Sandbox/janus]] for S2C WiSE sandbox.
+How to [[build sdmsh|S2C/Sandbox/Cross-compile sdmsh]] and [[build janus-c|S2C/Sandbox/Cross-compile JANUS]] for S2C WiSE sandbox.
 
 ** Create configuration in janus-c for signal transmission **
 {{{
