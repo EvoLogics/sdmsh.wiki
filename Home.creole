@@ -1,6 +1,13 @@
 Welcome to the sdmsh wiki!
 
-* [[S2C SDM Protocol|S2C/SDM/Protocol]]
-* [[sdmsh usage|S2C/SDM/SDMShell]]
-* [[JANUS with sdmsh|S2C/SDM/JANUS]]
-* [[Using S2C WiSE sandbox|S2C/Sandbox]]
+* [[SDM : Protocol Description|S2C/SDM/Protocol]]
+
+* [[sdmsh : Compile and Run|S2C/SDM/SDMShell]]
+* [[sdmsh : Example|S2C/SDM/SDMShell]]
+
+* [[Sandbox : Download and Install cross-toolchain|S2C/Sandbox]]
+* [[Sandbox : Cross-compile and Run sdmsh|S2C/Sandbox]]
+
+* [[JANUS : Introduction|S2C/SDM/JANUS]]
+* [[JANUS : Compile and Run with sdmsh|S2C/SDM/JANUS]]
+* [[JANUS : Cross-compile and Run JANUS in Sandbox|S2C/Sandbox]]
