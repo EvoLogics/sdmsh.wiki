@@ -18,10 +18,64 @@ Mandatory argument IP of EvoLogics S2C Software Defined Modem. Or NUM is 192.168
 
 sdmsh should be run at least with one parameter, so the IP should be set. So run sdmsh with IP and type stop:
 {{{
-./sdmsh $MODEM_IP
-$MODEM_IP>stop
+./sdmsh $IP
+$IP>stop
 tx cmd STOP  : 0 samples 
 rx cmd STOP  :           
-$MODEM_IP>
+$IP>
 }}}
+
+stop command stops running TX/RX processes and also switches S2C Modem to SDM mode.
+Another way to switch modem to SDM mode use command ATP:
+{{{
+nc $IP 9200
+}}}
+Check current mode using command AT?S.
+{{{
+AT?S
+Local Address: 2
+Remote Address: 0
+Acoustic Link Status: INITIATION LISTEN
+Pool Status: 0 packages, 16384 bytes free
+Promiscuous Mode: ON
+}}}
+Switch modem to SDM mode using command ATP
+{{{
+ATP
+INITIATION PHY
+}}}
+And check once more modem status.
+{{{
+AT?S    
+Local Address: 2
+Remote Address: 0
+Acoustic Link Status: PHY
+Pool Status: 0 packages, 16384 bytes free
+Promiscuous Mode: ON
+}}}
+
+INITIATION PHY or Acoustic Link Status PHY means the modem is in SDM mode.
+
+Before transmitting a custom signal, modem has to be configured. Threshold, gain, source level and optionally preamplifier gain have to be set.
+
+To get help for config command type:
+{{{
+./sdmsh $IP 
+$IP> help config
+config    -	Config SDM command.
+           	Usage: config <threshold> <gain> <source level> [<preamp_gain>]
+}}}
+
+To get information about each of this parameters go to link [[SDM : Protocol Description|S2C/SDM/Protocol]].
+
+For our example, let us set threshold to 350, gain to 0 - normal gain, source level to 3 (min) and let preamplifier gain be auto mode, it means set to 0. Let us config:
+
+{{{
+./sdmsh $IP 
+$IP>config 350 0 3 0
+tx cmd CONFIG: 1 samples 
+rx cmd REPORT:  CONFIG done
+}}}
+
+
 
