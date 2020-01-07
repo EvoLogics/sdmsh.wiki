@@ -1,4 +1,4 @@
-To download and compile sdmsh please got to link:   
+Where to download and how to compile sdmsh go to link [[sdmsh:Compile and Run|S2C/SDM/SDMShell/Compile and Run]].
 
 Go to cloned sdmsh directory and run:
 {{{
@@ -23,5 +23,5 @@ $MODEM_IP>stop
 tx cmd STOP  : 0 samples 
 rx cmd STOP  :           
 $MODEM_IP>
-}}
+}}}
 
