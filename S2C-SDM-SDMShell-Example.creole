@@ -1,0 +1,27 @@
+To download and compile sdmsh please got to link:   
+
+Go to cloned sdmsh directory and run:
+{{{
+./sdmsh
+Usage: sdmsh [OPTIONS] IP/NUM [command; [command;] ...]
+Mandatory argument IP of EvoLogics S2C Software Defined Modem. Or NUM is 192.168.0.NUM.
+
+  -f, --file=FILENAME        Run commands from FILENAME. Can be apply multiply time.
+  -e, --expression="cmd"   Run commands separeted by ';'. Can be apply multiply time.
+  -x, --ignore-errors        If commands running from FILE, do not exit on error reply of SDM modem, 
+  -h, --help                 Display this help and exit
+  -p, --port=PORT            Set TCP PORT for connecting the SDM modem. Default is 4200
+  -s, --stop                 Send SMD STOP at start
+  -v[[a|[=]log-level]]
+    --verbose[[=]log-level]  Set log level. Without parameter enable debug logging
+}}}
+
+sdmsh should be run at least with one parameter, so the IP should be set. So run sdmsh with IP and type stop:
+{{{
+./sdmsh $MODEM_IP
+$MODEM_IP>stop
+tx cmd STOP  : 0 samples 
+rx cmd STOP  :           
+$MODEM_IP>
+}}
+
