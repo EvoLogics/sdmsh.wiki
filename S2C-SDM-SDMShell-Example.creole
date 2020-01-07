@@ -1,3 +1,5 @@
+== General section ==
+
 Where to download and how to compile sdmsh go to link [[sdmsh:Compile and Run|S2C/SDM/SDMShell/Compile and Run]].
 
 Go to cloned sdmsh directory and run:
@@ -24,6 +26,8 @@ tx cmd STOP  : 0 samples
 rx cmd STOP  :           
 $IP>
 }}}
+
+== Switch S2C modem to SDM mode ==
 
 stop command stops running TX/RX processes and also switches S2C Modem to SDM mode.
 Another way to switch modem to SDM mode use command ATP:
@@ -56,6 +60,8 @@ Promiscuous Mode: ON
 
 INITIATION PHY or Acoustic Link Status PHY means the modem is in SDM mode.
 
+== SDM modem : Configuration ==
+
 Before transmitting a custom signal, modem has to be configured. Threshold, gain, source level and optionally preamplifier gain have to be set.
 
 To get help for config command type:
@@ -77,5 +83,22 @@ tx cmd CONFIG: 1 samples
 rx cmd REPORT:  CONFIG done
 }}}
 
+== SDM modem : RX ==
+Let us configure 2 modems, modem 1 will transmit custom signal, modem 2 - detect and record received signal.
+{{{
+./sdmsh $IP1 
+$IP1>config 350 0 3 0
+tx cmd CONFIG: 1 samples 
+rx cmd REPORT:  CONFIG done
+}}}
 
+{{{
+./sdmsh $IP2 
+$IP2>config 350 0 3 0
+tx cmd CONFIG: 1 samples 
+rx cmd REPORT:  CONFIG done
+}}}
+
+
+== SDM modem : TX ==
 
