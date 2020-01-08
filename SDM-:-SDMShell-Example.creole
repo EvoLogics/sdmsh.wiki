@@ -1,6 +1,6 @@
 == General section ==
 
-Where to download and how to compile sdmsh go to link [[sdmsh:Compile and Run|S2C/SDM/SDMShell/Compile and Run]].
+Where to download and how to compile sdmsh go to link [[sdmsh:Compile and Run|S2C Sandbox : Cross compile sdmsh]].
 
 Go to cloned sdmsh directory and run:
 {{{
