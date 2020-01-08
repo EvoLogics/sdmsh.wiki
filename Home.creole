@@ -8,6 +8,6 @@ Welcome to the sdmsh wiki!
 * [[Sandbox : Download and Install cross-toolchain|S2C Sandbox : Download and Install toolchain]]
 * [[Sandbox : Cross-compile and Run sdmsh|S2C Sandbox : Cross compile sdmsh]]
 
-* [[JANUS : Introduction|JANUS Introduction]]
+* [[JANUS : Introduction|JANUS : Introduction]]
 * [[JANUS : Compile and Run with sdmsh|SDM : JANUS Compile and Run]]
 * [[JANUS : Cross-compile and Run JANUS in Sandbox|S2C Sandbox : Cross compile JANUS]]
