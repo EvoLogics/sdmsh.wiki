@@ -22,5 +22,5 @@ To be able to install to the cross-toolchain additional libraries, you need to h
 $ sudo chown -R $USER /usr/local/oecore-i686
 }}}
 
-[[Building sdmsh for sandbox|S2C/Sandbox/Cross-compile sdmsh]]\\
-[[Building JANUS-C for sandbox|S2C/Sandbox/Cross-compile JANUS]]\\
+[[Building sdmsh for sandbox|S2C Sandbox : Cross compile sdmsh]]\\
+[[Building JANUS-C for sandbox|S2C Sandbox : Cross compile JANUS]]\\
