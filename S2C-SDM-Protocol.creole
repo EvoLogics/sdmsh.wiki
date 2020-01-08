@@ -65,9 +65,9 @@ time in microseconds
 ==== source level
 | value | description | 
 |  0   | max         |
-|  1   | 75%         |
-|  2   | 50%         |
-|  3   | min         |
+|  1   | 75%, -6 dB  |
+|  2   | 50%, -12 dB |
+|  3   | min, -20 dB  |
 ==== gain
 | value | description |
 |    0  | normal      |
