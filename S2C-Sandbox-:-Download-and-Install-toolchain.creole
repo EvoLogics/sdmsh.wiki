@@ -11,7 +11,7 @@ $ wget https://lab.evologics.de/share/soft/EvoLogics-sandbox/angstrom-uclibc-i68
 $ sudo tar -C / -xvf angstrom-uclibc-i686-armv5te-v2012.05-toolchain.tar.bz2
 }}}
 
-If toolchain does not have enough libraries, it is possible to install additional libraries to it. For that download repository and unpack it: 
+If toolchain does not have enough libraries, it is possible to install additional libraries to it (for example, to cross-compile [[sdmsh|S2C Sandbox : Cross compile sdmsh]]). For that download repository and unpack it: 
 {{{
 $ wget https://lab.evologics.de/share/soft/EvoLogics-sandbox/angstrom-uclibc-i686-armv5te-v2012.05-repository.tar.bz2
 $ sudo tar -C / -xvf angstrom-uclibc-i686-armv5te-v2012.05-repository.tar.bz2
