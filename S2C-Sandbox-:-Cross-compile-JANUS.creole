@@ -1,4 +1,4 @@
-First at all you need [[install toolchain and repository|S2C/Sandbox/Download and Install toolchain]].
+First at all you need [[install toolchain and repository|S2C Sandbox : Download and Install toolchain]].
 
 ** Build dependency library for JANUS-C **
 
