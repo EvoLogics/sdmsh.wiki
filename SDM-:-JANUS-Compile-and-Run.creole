@@ -1,4 +1,4 @@
-Visit [[JANUS : Introduction|S2C/SDM/JANUS Introduction]] page to get general information about JANUS.
+Visit [[JANUS : Introduction|JANUS : Introduction]] page to get general information about JANUS.
 
 == Using sdmsh with JANUS ==
 The **sdmsh** can be used with janus-c implementation from www.januswiki.com with additional patch set. At the moment it is not decided, where to host the official janus-c implementation. Contact **sdmsh** maintainers to obtain the patchset.
