@@ -10,4 +10,4 @@ Welcome to the sdmsh wiki!
 
 * [[JANUS : Introduction|S2C/SDM/JANUS Introduction]]
 * [[JANUS : Compile and Run with sdmsh|S2C/SDM/JANUS Compile and Run]]
-* [[JANUS : Cross-compile and Run JANUS in Sandbox|S2C/Sandbox/Cross-compile JANUS]]
+* [[JANUS : Cross-compile and Run JANUS in Sandbox|S2C Sandbox : Cross compile JANUS]]
