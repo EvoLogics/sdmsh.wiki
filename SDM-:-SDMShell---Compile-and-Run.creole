@@ -9,7 +9,7 @@ Unpacking objects: 100% (15/15), done.
 $ cd sdmsh
 }}}
 
-How to [[build sdmsh for S2C WiSE sandbox|S2C/Sandbox/sdmsh]].
+How to [[build sdmsh for S2C WiSE sandbox|S2C Sandbox : Cross compile sdmsh]].
 
 You need install readline developer package. In debian/ubuntu
 {{{
