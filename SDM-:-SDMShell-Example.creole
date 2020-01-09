@@ -72,7 +72,7 @@ config    -	Config SDM command.
            	Usage: config <threshold> <gain> <source level> [<preamp_gain>]
 }}}
 
-To get information about each of this parameters go to link [[SDM : Protocol Description|S2C/SDM/Protocol]].
+To get information about each of this parameters go to link [[SDM : Protocol Description|SDM : Protocol Description]].
 
 For our example, let us set signal threshold to 350, gain to 0 - normal gain, source level to 3 (min) and let preamplifier gain be auto mode, it means set to 0. Let us config:
 
