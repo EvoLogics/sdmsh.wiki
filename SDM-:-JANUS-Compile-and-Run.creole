@@ -18,6 +18,12 @@ $ bzcat ../janus-c-3.0.5.evologics-patchset.mbox.bz2 | git am
 
 How to [[build sdmsh|S2C Sandbox : Cross compile sdmsh]] and [[build janus-c|S2C Sandbox : Cross compile JANUS]] for S2C WiSE sandbox.
 
+== Compile janus-c ==
+{{{
+cd janus-c-3.0.5
+cmake .
+}}}
+
 == janus-c configuration for signal transmission ==
 {{{
 $ cat > txcfg.ini << EOF
