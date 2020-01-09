@@ -1,6 +1,7 @@
 Welcome to the sdmsh wiki!
 
 * [[SDM : Protocol Description|SDM : Protocol Description]]
+* [[SDM : Commands and Parameters|SDM : Commands and Parameters]]
 
 * [[sdmsh : Compile and Run|SDM : SDMShell   Compile and Run]]
 * [[sdmsh : Example|SDM : SDMShell Example]]
