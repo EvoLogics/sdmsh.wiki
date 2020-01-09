@@ -36,43 +36,6 @@ SYNCIN and sync_in_time from dsp version 0x40dc
 
 time in microseconds
 
-==== preamplifier gain
-| value | description |
-|     0 | auto |
-|     1 |   0 dB |
-|     2 |  +6 dB |
-|     3 | +12 dB |
-|     4 | +18 dB |
-|     5 | +24 dB |
-|     6 | +30 dB |
-|     7 | +36 dB |
-|     8 | +42 dB |
-|     9 | +48 dB |
-|    10 | +54 dB |
-|    11 | +60 dB |
-|    12 | +66 dB |
-|    13 | +72 dB |
-
-==== usbl sample rate
-| value | description      |
-|     0 | 250 kHz, default |
-|     1 | 1000 kHz    |
-|     2 | 500 kHz     |
-|     3 | 250 kHz     |
-|     4 | 125 kHz     |
-|     5 | 62.5 kHz    |
-|     6 | 31.25 kHz   |
-==== source level
-| value | description | 
-|  0   | max         |
-|  1   | 75%, -6 dB  |
-|  2   | 50%, -12 dB |
-|  3   | min, -20 dB  |
-==== gain
-| value | description |
-|    0  | normal      |
-|    1  | low, -20 dB |
-
 NOTE: by switching to PHY STOP is generated.
 ==== sdm sublayer reports:
 | cmd    | cmd code | param  | len  | description |
