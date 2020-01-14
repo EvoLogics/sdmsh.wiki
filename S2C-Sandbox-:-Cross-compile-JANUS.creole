@@ -52,5 +52,9 @@ Configure and build, and upload to modem.
 $ cd ../janus-c
 $ PKG_CONFIG_PATH=$PKG_CONFIG_PATH:$(realpath ../deploy/usr/local/lib/pkgconfig) cmake -DCROSS=arm-angstrom-linux-uclibceabi -DCMAKE_PREFIX_PATH=$(realpath ../deploy/usr/local) .
 $ make
-$ scp janus-?x root@MODEM_IP:/usr/local/bin
+$ scp janus-tx root@MODEM_IP:/usr/local/bin
+$ scp janus-rx root@MODEM_IP:/usr/local/bin
 }}}
+
+== Run janus-c ==
+How to run **sdmsh** visit the corresponding link - [[Janus : Run|Janus : Run]]
