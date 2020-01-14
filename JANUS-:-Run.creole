@@ -1,4 +1,6 @@
-== janus-c configuration for signal transmission ==
+== janus-c configuration ==
+
+=== Configuration for signal transmission ===
 {{{
 $ cat > txcfg.ini << EOF
 --pset-file etc/parameter_sets.csv
@@ -11,7 +13,7 @@ EOF
 
 }}}
 
-== janus-c configuration for signal reception ==
+=== Configuration for signal reception ===
 {{{
 cat > rxcfg.ini << EOF
 --pset-file etc/parameter_sets.csv
@@ -21,9 +23,10 @@ cat > rxcfg.ini << EOF
 --stream-fs 62500
 --stream-format S16
 EOF
-
 }}}
 
+
+== janus-c run ==
 {{{
 $ sdmsh/> echo "config 30 0 3 0" | ./sdmsh 211 -f -
 tx cmd CONFIG: 1 samples 
