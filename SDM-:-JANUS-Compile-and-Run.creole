@@ -25,4 +25,4 @@ cmake .
 }}}
 
 == Run janus-c ==
-How to run **sdmsh** visit the corresponding link - [[Janus : Run|Janus : Run]]
+How to run **sdmsh** visit the corresponding link - [[JANUS : Run|Janus : Run]]
