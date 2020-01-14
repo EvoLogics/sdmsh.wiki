@@ -57,4 +57,4 @@ $ scp janus-rx root@MODEM_IP:/usr/local/bin
 }}}
 
 == Run janus-c ==
-How to run **sdmsh** visit the corresponding link - [[Janus : Run|Janus : Run]]
+How to run **sdmsh** visit the corresponding link - [[JANUS : Run|Janus : Run]]
