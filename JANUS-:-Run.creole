@@ -16,7 +16,7 @@ EOF
 cat > txcfg.ini << EOF
 --pset-file etc/parameter_sets.csv
 --pset-id 1
---stream-driver file
+--stream-driver raw
 --stream-driver-args tx.raw
 --stream-fs 62500
 --stream-format S16
