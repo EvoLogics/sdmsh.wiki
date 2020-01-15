@@ -8,6 +8,7 @@ cat > rxcfg.ini << EOF
 --stream-driver-args listen:127.0.0.1:9998
 --stream-fs 62500
 --stream-format S16
+--verbose 9
 EOF
 }}}
 
@@ -20,6 +21,7 @@ cat > txcfg.ini << EOF
 --stream-driver-args tx.raw
 --stream-fs 62500
 --stream-format S16
+--verbose 9
 EOF
 }}}
 
