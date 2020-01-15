@@ -33,7 +33,7 @@ Upload fftw3 dynamic library to sandbox /usr/local/lib directory.
 $ (cd ../deploy; tar -c usr/local/lib/libfftw3.so*) | \ssh root@MODEM_IP tar -C / -xv
 }}}
 
-Setup dynamic linker in sandbox to search libraryes in /usr/local/lib.
+Setup dynamic linker in sandbox to search libraries in /usr/local/lib.
 {{{
 $ ssh root@MODEM_IP
 root@evo-sandbox:~# echo /usr/local/lib >> /etc/ld.so.conf
