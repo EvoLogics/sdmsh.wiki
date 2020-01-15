@@ -28,6 +28,10 @@ EOF
 $ sdmsh/> ./sdmsh MODEM_IP_RX -e "config 30 0 3 0"
 tx cmd CONFIG: 1 samples 
 rx cmd REPORT:  CONFIG done
+
+$ sdmsh/> ./sdmsh MODEM_IP_TX -e "config 30 0 3 0"
+tx cmd CONFIG: 1 samples 
+rx cmd REPORT:  CONFIG done
 }}}
 
 {{{
