@@ -1,18 +1,4 @@
 == janus-c configuration ==
-
-=== Configuration for signal transmission ===
-{{{
-$ cat > txcfg.ini << EOF
---pset-file etc/parameter_sets.csv
---pset-id 1
---stream-driver tcp
---stream-driver-args listen:127.0.0.1:9999
---stream-fs 62500
---stream-format S16
-EOF
-
-}}}
-
 === Configuration for signal reception ===
 {{{
 cat > rxcfg.ini << EOF
@@ -25,10 +11,21 @@ cat > rxcfg.ini << EOF
 EOF
 }}}
 
-
-== janus-c run ==
+=== Configuration for signal transmission ===
 {{{
-$ sdmsh/> echo "config 30 0 3 0" | ./sdmsh 211 -f -
+cat > txcfg.ini << EOF
+--pset-file etc/parameter_sets.csv
+--pset-id 1
+--stream-driver file
+--stream-driver-args tx.raw
+--stream-fs 62500
+--stream-format S16
+EOF
+}}}
+
+== janus-c run : Configure sdmsh ==
+{{{
+$ sdmsh/> ./sdmsh MODEM_IP_RX -e "config 30 0 3 0"
 tx cmd CONFIG: 1 samples 
 rx cmd REPORT:  CONFIG done
 }}}
@@ -54,7 +51,7 @@ $ janus-c/> ./janus-tx --config-file txcfg.ini
 
 Here the **janus-tx** is waiting for TCP client to start signal transmission.
 {{{
-$ sdmsh/> ./sdmsh MODEM_IP_TX -e "tx 102400 tcp:connect:127.0.0.1:9999"
+$ sdmsh/> ./sdmsh MODEM_IP_TX -e "tx raw:tx.raw"
 }}}
 
 After running the command JANUS signal transmission start using the **sdmsh**
