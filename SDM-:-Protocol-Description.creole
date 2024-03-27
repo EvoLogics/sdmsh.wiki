@@ -20,7 +20,7 @@ all numbers are little-endian.
 | CONFIG | 4 |  - thr:16 \\ - gain:1 \\ - srclevel:7 | 0/1 | If len == 1, data contains preamplifier gain: preamp_gain:4,reserved:12 \\ Preamplifier gain is described in the table below \\ If thr == 0, RX bypasses threshold and starts RX immediately\\ Example: by thr:350, gain: 1, source level: 2, param value is 0x5e,0x01,0x82 |
 | USBL_CONFIG | 5 | - preamp_gain:4 \\ - sample_rate:3 \\ - reserved:17 | 4 | - write_delay:32 in samples, 65535 max \\ - data_length:32 in samples, 1024,2048…51200 |
 | USBL_RX | 6 | - data_len:16 \\ - channel:3 \\ - reserved:5 | 0 | |
-| SYSTIME | 7 | 0 | 0 | requests current dsp clock value, last tx time, last rx time  |
+| SYSTIME | 7 | 0 | 0 | requests current dsp clock value, last tx time, last rx time in us  |
 
 USBL_CONFIG, USBL_RX, SYSTIME since dsp version 0x40da
 
