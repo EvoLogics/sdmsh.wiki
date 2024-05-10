@@ -1,4 +1,4 @@
-How to comlile {{{sdmsh}}} on {{{Debian Sandbox}}}
+How to build {{{sdmsh}}} on {{{Debian Sandbox}}}
 
 1. Access to internet from sandbox. Get IP address from local network DHCP
 {{{
