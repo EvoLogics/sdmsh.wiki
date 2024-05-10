@@ -6,6 +6,9 @@ Welcome to the sdmsh wiki!
 * [[sdmsh : Commands and Parameters|sdmsh : Commands and Parameters]]
 * [[sdmsh : Example|SDM : SDMShell Example]]
 
+* [[Debian Sandbox : Build sdmsh in sandbox|S2C Debian Sandbox : Build sdmsh in sandbox]]
+* [[Debian Sandbox : Crosscompile on host system|S2C Debian Sandbox : Crosscompile on host system]]
+
 * [[Sandbox : Download and Install cross-toolchain|S2C Sandbox : Download and Install toolchain]]
 * [[Sandbox : Cross-compile and Run sdmsh|S2C Sandbox : Cross compile sdmsh]]
 
