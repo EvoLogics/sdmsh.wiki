@@ -26,6 +26,7 @@ root@evo-sandbox:~# echo http://archive.debian.org/debian/ buster main contrib n
 
 4. Update repository database and install packages for building {{{sdmsh}}}
 {{{
+root@evo-sandbox:~# apt update
 root@evo-sandbox:~# apt install -y build-essential git libreadline-dev ca-certificates
 }}}
 
