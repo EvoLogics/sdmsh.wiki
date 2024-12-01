@@ -2,6 +2,8 @@
 
 ** This is depricated documentaion for S2C modem based on stamp9g20 **
 
+[[Actual documentation|https://github.com/EvoLogics/sdmsh/wiki/S2C-Sandbox-:-Cross-compile-sdmsh-(Depricated)]]
+
 ** !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! **
 
 First at all you need [[install toolchain and repository|S2C Sandbox : Download and Install toolchain]].
