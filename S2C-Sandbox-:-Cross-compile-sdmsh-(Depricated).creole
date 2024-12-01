@@ -1,3 +1,9 @@
+** !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! **
+
+** This is depricated documentaion for S2C modem based on stamp9g20 **
+
+** !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! **
+
 First at all you need [[install toolchain and repository|S2C Sandbox : Download and Install toolchain]].
 
 ** Install developer packages for sdmsh building **
