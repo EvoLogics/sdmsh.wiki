@@ -13,7 +13,7 @@ How to [[build sdmsh for S2C WiSE sandbox|S2C Sandbox : Cross compile sdmsh]].
 
 You need to install readline and ncurses developer packages. On Debian/Ubuntu you can install them with:
 {{{
-$ sudo apt-get install libreadline-dev libncurses-dev
+$ sudo apt-get install build-essential pkg-config libreadline-dev libncurses-dev
 }}}
 
 **NOTE**: if you use an old Linux distribution (like Ubuntu 16.04) with readline6\\
